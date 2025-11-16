@@ -78,7 +78,7 @@ local AbstractGuiSelectionPanel = ErrorOnInvalidRead.new{
                     local contentPane = self.mainFlow.content
                     contentPane.clear()
                     local elements = rawget(self.controller, "elements")
-                    local hasElements = elements and next(elements)
+                    local hasElements = not not (elements and next(elements)) -- need to convert to bool, I don't know what Credne was thinking (or something changed with Factorio 2.0?)
                     self.mainFlow.visible = hasElements
                     if hasElements then
                         local makeElementGui = self.makeElementGui

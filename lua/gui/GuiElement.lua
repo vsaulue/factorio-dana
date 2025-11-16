@@ -32,7 +32,7 @@ local recursiveUnbind
 --
 -- Implements Closeable.
 --
--- Stored in global: yes
+-- Stored in storage: yes
 --
 -- RO Fields:
 -- * rawElement: Wrapped LuaGuiElement object.
@@ -176,13 +176,13 @@ local GuiElement = ErrorOnInvalidRead.new{
     -- Function to call in Factorio's on_load event.
     --
     on_load = function()
-        GuiElementMap = global.guiElementMap
+        GuiElementMap = storage.guiElementMap
     end,
 
     -- Function to call in Factorio's on_init event.
     --
     on_init = function()
-        global.guiElementMap = GuiElementMap
+        storage.guiElementMap = GuiElementMap
         for playerIndex in pairs(game.players) do
             GuiElementMap[playerIndex] = {}
         end

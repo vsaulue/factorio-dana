@@ -237,7 +237,7 @@ Metatable = {
 -- Returns: A string representing the running version (format: "a.b.c").
 --
 getModVersion = function(gameScript)
-    return gameScript.active_mods[script.mod_name]
+    return script.active_mods[script.mod_name]
 end
 
 -- Creates a new surface.

@@ -24,11 +24,21 @@ local shortcutIcon = {
     size = 32,
 }
 
+local selection_mode = {
+    border_color = {
+        r = 0,
+        g = 0.5,
+        b = 0
+    },
+    cursor_box_type = "copy",
+    mode = "nothing"
+}
+
 data:extend{
     {
         type = "selection-tool",
         name = "dana-select",
-        alt_selection_color = {
+        --[[alt_selection_color = {
             r = 0,
             g = 0.5,
             b = 0,
@@ -42,16 +52,23 @@ data:extend{
         selection_mode = {"nothing"},
         selection_cursor_box_type = "copy",
         alt_selection_cursor_box_type = "copy",
+        ]]
+        select = selection_mode,
+        alt_select = selection_mode,
         flags = {"not-stackable","only-in-cursor"},
         stack_size = 1,
         icon = "__base__/graphics/icons/blueprint.png",
-        icon_mipmaps = 4,
+        --icon_mipmaps = 4,
         icon_size = 64,
     },{
         type = "shortcut",
         name = "dana-shortcut",
         action = "lua",
-        icon = shortcutIcon,
+        --icon = shortcutIcon,
+        icon = shortcutIcon.filename,
+        small_icon = shortcutIcon.filename,
+        icon_size = shortcutIcon.size,
+        small_icon_size = shortcutIcon.size,
         localised_name = {"dana.longName"},
         toggleable = true,
     },
@@ -87,4 +104,16 @@ data:extend{
         width = 32,
         height = 32,
     },
+}
+-- add styles removed in 2.0:
+-- I hope there is a nicer way of doing this.
+data.raw["gui-style"]["default"]["draggable_space_with_no_left_margin"] = {
+    type = "empty_widget_style",
+    parent = "draggable_space",
+    left_margin = 0
+}
+data.raw["gui-style"]["default"]["borderless_deep_frame"] = {
+    type = "frame_style",
+    parent = "invisible_frame",
+    graphical_set = { base = { center = {position = {42, 8}, size = {1, 1}}}}
 }

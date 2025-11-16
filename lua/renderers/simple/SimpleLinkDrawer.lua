@@ -215,12 +215,12 @@ Metatable = {
 
 -- Vertex coordinates to build the triangle end of the arrow.
 ArrowVertices = {
-    { target = {0,0}},
-    { target = {
+    { position = {0,0}},
+    { position = {
         -math.tan(SimpleConfig.LinkArrowAngle/2) * SimpleConfig.LinkArrowLength,
         - SimpleConfig.LinkArrowLength}
     },
-    { target = {
+    { position = {
         math.tan(SimpleConfig.LinkArrowAngle/2) * SimpleConfig.LinkArrowLength,
         - SimpleConfig.LinkArrowLength}
     },

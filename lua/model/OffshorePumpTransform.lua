@@ -46,7 +46,7 @@ local OffshorePumpTransform = ErrorOnInvalidRead.new{
     -- Returns: The new OffshorePumpTransform object.
     --
     make = function(offshorePumpPrototype, intermediatesDatabase)
-        local fluid = intermediatesDatabase.fluid[offshorePumpPrototype.fluid.name]
+        local fluid = intermediatesDatabase.fluid[offshorePumpPrototype.fluid.name] -- offshore pumps can produce different fluids depending on tile in 2.0 :(
         local result = AbstractTransform.new({
             rawPump = offshorePumpPrototype,
             type = "offshorePump",

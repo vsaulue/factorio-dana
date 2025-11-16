@@ -18,7 +18,8 @@ local BoilerTransform = require("lua/model/BoilerTransform")
 local ClassLogger = require("lua/logger/ClassLogger")
 local ErrorOnInvalidRead = require("lua/containers/ErrorOnInvalidRead")
 local FuelTransform = require("lua/model/FuelTransform")
-local OffshorePumpTransform = require("lua/model/OffshorePumpTransform")
+--local OffshorePumpTransform = require("lua/model/OffshorePumpTransform")
+local TileTransform = require("lua/model/TileTransform")
 local RecipeTransform = require("lua/model/RecipeTransform")
 local ResourceTransform = require("lua/model/ResourceTransform")
 local TableUtils = require("lua/containers/TableUtils")
@@ -36,6 +37,7 @@ local Metatable
 -- * fuel[itemName]: Map of FuelTransform, indexed by the fuel item's name.
 -- * intermediates: IntermediatesDatabase holding all the Intermediates in the transforms.
 -- * offshorePump[entityName]: Map of OffshorePumpTransform, indexed by the entity's name.
+-- * tile[entityName]: Map of TileTransform, indexed by the entity's name.
 -- * producersOf[intermediate]: Set of AbstractTransform having `intermediate` as product.
 -- * recipe[recipeName]: Map of RecipeTransform, indexed by the recipe's name.
 -- * resource[entityName]: Map of ResourceTransform, indexed by the resource's name.
@@ -53,7 +55,8 @@ local TransformsDatabase = ErrorOnInvalidRead.new{
         -- Transforms
         object.boiler = ErrorOnInvalidRead.new()
         object.fuel = ErrorOnInvalidRead.new()
-        object.offshorePump = ErrorOnInvalidRead.new()
+        --object.offshorePump = ErrorOnInvalidRead.new()
+        object.tile = ErrorOnInvalidRead.new()
         object.recipe = ErrorOnInvalidRead.new()
         object.resource = ErrorOnInvalidRead.new()
         -- Other
@@ -69,7 +72,7 @@ local TransformsDatabase = ErrorOnInvalidRead.new{
     -- Args:
     -- * object: table to modify.
     --
-    setmetatable = function(object)
+    setmetatable = function(object) -- todo: deduplicate the following code
         setmetatable(object, Metatable)
 
         ErrorOnInvalidRead.setmetatable(object.boiler)
@@ -82,9 +85,14 @@ local TransformsDatabase = ErrorOnInvalidRead.new{
             FuelTransform.setmetatable(fuelTransform)
         end
 
-        ErrorOnInvalidRead.setmetatable(object.offshorePump)
+        --[[ErrorOnInvalidRead.setmetatable(object.offshorePump)
         for _,offshoreTransform in pairs(object.offshorePump) do
             OffshorePumpTransform.setmetatable(offshoreTransform)
+        end]]
+
+        ErrorOnInvalidRead.setmetatable(object.tile)
+        for _,tileTransform in pairs(object.tile) do
+            TileTransform.setmetatable(tileTransform)
         end
 
         ErrorOnInvalidRead.setmetatable(object.recipe)
@@ -111,25 +119,32 @@ Metatable = {
         rebuild = function(self, gameScript)
             self.boiler = ErrorOnInvalidRead.new()
             self.fuel = ErrorOnInvalidRead.new()
-            self.offshorePump = ErrorOnInvalidRead.new()
+            --self.offshorePump = ErrorOnInvalidRead.new()
+            self.tile = ErrorOnInvalidRead.new()
             self.recipe = ErrorOnInvalidRead.new()
             self.resource = ErrorOnInvalidRead.new()
             self.consumersOf = {}
             self.producersOf = {}
 
-            for _,entity in pairs(gameScript.entity_prototypes) do
+            for _,entity in pairs(prototypes.entity) do
                 local transform = nil
                 if entity.type == "resource" then
                     transform = ResourceTransform.tryMake(entity, self.intermediates)
-                elseif entity.type == "offshore-pump" then
-                    transform = OffshorePumpTransform.make(entity, self.intermediates)
+                --elseif entity.type == "offshore-pump" then
+                    --transform = OffshorePumpTransform.make(entity, self.intermediates)
+                elseif entity.type == "tile" then
+                    transform = TileTransform.tryMake(entity, self.intermediates)
                 elseif entity.type == "boiler" then
                     transform = BoilerTransform.tryMake(entity, self.intermediates)
                 end
                 tryAddTransform(self, entity.name, transform)
             end
 
-            for _,rawRecipe in pairs(gameScript.recipe_prototypes) do
+            for _,tile in pairs(prototypes.tile) do
+                tryAddTransform(self, tile.name, TileTransform.tryMake(tile, self.intermediates))
+            end
+
+            for _,rawRecipe in pairs(prototypes.recipe) do
                 tryAddTransform(self, rawRecipe.name, RecipeTransform.make(rawRecipe, self.intermediates))
             end
 

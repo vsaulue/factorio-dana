@@ -33,7 +33,7 @@ local CanvasCircle = ErrorOnInvalidRead.new{
     --
     makeFromInitData = function(initData)
         return AbstractCanvasObject.new({
-            id = rendering.draw_circle(initData),
+            id = (rendering.draw_circle(initData)).id,
             type = "circle",
         }, Metatable)
     end,
@@ -56,8 +56,8 @@ Metatable = {
             local hXlen, hYlen = (aabb.xMax - aXmin)/2, (aabb.yMax - aYmin)/2
 
             local id = self.id
-            local radius = rendering.get_radius(id)
-            local center = rendering.get_target(id).position
+            local radius = rendering.get_object_by_id(id).radius
+            local center = rendering.get_object_by_id(id).target.position
 
             local xDelta = math.abs(aXmin + hXlen - center.x)
             local yDelta = math.abs(aYmin + hYlen - center.y)

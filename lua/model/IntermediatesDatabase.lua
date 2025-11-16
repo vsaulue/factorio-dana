@@ -70,7 +70,7 @@ Metatable = {
         --
         rebuild = function(self, gameScript)
             local fluids = ErrorOnInvalidRead.new()
-            for _,fluid in pairs(gameScript.fluid_prototypes) do
+            for _,fluid in pairs(prototypes.fluid) do
                 fluids[fluid.name] = Intermediate.new{
                     type = "fluid",
                     rawPrototype = fluid,
@@ -79,7 +79,7 @@ Metatable = {
             self.fluid = fluids
 
             local items = ErrorOnInvalidRead.new()
-            for _,item in pairs(gameScript.item_prototypes) do
+            for _,item in pairs(prototypes.item) do
                 items[item.name] = Intermediate.new{
                     type = "item",
                     rawPrototype = item,

@@ -36,7 +36,7 @@ local EventController = ErrorOnInvalidRead.new{
         GuiElement.on_init()
 
         dana = Dana.new()
-        global.Dana = dana
+        storage.Dana = dana
 
         Logger.info("on_init() completed.")
     end,
@@ -47,7 +47,7 @@ local EventController = ErrorOnInvalidRead.new{
 
         GuiElement.on_load()
 
-        dana = global.Dana
+        dana = storage.Dana
         Dana.setmetatable(dana)
 
         Logger.info("on_load() completed.")

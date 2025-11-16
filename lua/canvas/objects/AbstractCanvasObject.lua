@@ -20,7 +20,10 @@ local ErrorOnInvalidRead = require("lua/containers/ErrorOnInvalidRead")
 
 local cLogger = ClassLogger.new{className = "AbstractCanvasObject"}
 
-local apiDestroy = rendering.destroy
+--local apiDestroy = rendering.destroy
+local function apiDestroy(id) 
+    rendering.get_object_by_id(id).destroy()
+end
 local Metatable
 
 -- Class wrapping basic rendering primitives of the api.

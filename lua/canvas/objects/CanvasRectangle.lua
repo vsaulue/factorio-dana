@@ -35,7 +35,7 @@ local CanvasRectangle = ErrorOnInvalidRead.new{
     --
     makeFromInitData = function(initData)
         return AbstractCanvasObject.new({
-            id = rendering.draw_rectangle(initData),
+            id = (rendering.draw_rectangle(initData)).id,
             type = "rectangle",
         }, Metatable)
     end,
@@ -57,8 +57,8 @@ Metatable = {
         --
         isCollidingWithAabb = function(self, aabb)
             local id = self.id
-            local ltPos = rendering.get_left_top(id).position
-            local rbPos = rendering.get_right_bottom(id).position
+            local ltPos = rendering.get_object_by_id(id).left_top.position
+            local rbPos = rendering.get_object_by_id(id).right_bottom.position
             return ltPos.x <= aabb.xMax and ltPos.y <= aabb.yMax and rbPos.x >= aabb.xMin and rbPos.y >= aabb.yMin
         end,
     },

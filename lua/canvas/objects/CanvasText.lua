@@ -31,7 +31,7 @@ local CanvasText = ErrorOnInvalidRead.new{
     --
     makeFromInitData = function(initData)
         return AbstractCanvasObject.new{
-            id = rendering.draw_text(initData),
+            id = (rendering.draw_text(initData)).id,
             type = "text",
         }
     end,

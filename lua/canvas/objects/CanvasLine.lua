@@ -37,7 +37,7 @@ local CanvasLine = ErrorOnInvalidRead.new{
     --
     makeFromInitData = function(initData)
         return AbstractCanvasObject.new({
-            id = rendering.draw_line(initData),
+            id = (rendering.draw_line(initData)).id,
             type = "line",
         }, Metatable)
     end,
@@ -59,8 +59,8 @@ Metatable = {
         --
         isCollidingWithAabb = function(self, aabb)
             local id = self.id
-            local fromPos = rendering.get_from(id).position
-            local toPos = rendering.get_to(id).position
+            local fromPos = rendering.get_object_by_id(id).from.position
+            local toPos = rendering.get_object_by_id(id).to.position
             local xMin,xMax = minmax(fromPos.x, toPos.x)
             local yMin,yMax = minmax(fromPos.y, toPos.y)
             local result = xMax >= aabb.xMin and aabb.xMax >= xMin and yMax >= aabb.yMin and aabb.yMax >= yMin

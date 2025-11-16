@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.5.0
+Date: 2025-01-08
+  Changes:
+    - Updated to Factorio 2.0
+  By:
+    - Yodo
+  Locale:
+    - added Dutch locale
+    - added Russian locale (by Astorin/Shadow_man)
+
+---------------------------------------------------------------------------------------------------
 Version: 0.3.1
 Date: 2022-08-14
   Bugfixes:

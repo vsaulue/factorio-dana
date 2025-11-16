@@ -31,7 +31,7 @@ local CanvasPolygon = ErrorOnInvalidRead.new{
     --
     makeFromInitData = function(initData)
         return AbstractCanvasObject.new{
-            id = rendering.draw_polygon(initData),
+            id = (rendering.draw_polygon(initData)).id,
             type = "polygon",
         }
     end,
